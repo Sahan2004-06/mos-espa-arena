@@ -1,0 +1,92 @@
+# Mos Espa Grand Arena: request collection (VS Code "REST Client" extension).
+# 1. Pick a baseUrl. 2. Paste a fresh access token into @token (see attacker-test.http for how).
+
+@baseUrl = http://localhost:3000
+# @baseUrl = https://YOUR-API.vercel.app
+@token = PASTE_A_FRESH_ACCESS_TOKEN_HERE
+
+### Health
+GET {{baseUrl}}/api/health
+
+### All races
+GET {{baseUrl}}/api/races
+
+### One race: track, lineup, Watto's odds
+GET {{baseUrl}}/api/races/1
+
+### Public betting board (totals only)
+GET {{baseUrl}}/api/races/1/board
+
+### All pilots
+GET {{baseUrl}}/api/racers
+
+### My pilots -> 200
+GET {{baseUrl}}/api/racers/mine
+Authorization: Bearer {{token}}
+
+### Register a pilot -> 201
+POST {{baseUrl}}/api/racers
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{ "pilot_name": "Kumarage Don", "species": "Human", "pod_name": "Ceylon Comet", "engine": "Radon-Ulzer" }
+
+### Edit my pilot -> 200 (use your pilot's id)
+PATCH {{baseUrl}}/api/racers/13
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{ "pod_name": "Ceylon Comet Mk II" }
+
+### Enter my pilot in the Boonta Eve Classic -> 201
+POST {{baseUrl}}/api/races/1/entries
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{ "racer_id": 13 }
+
+### Bet 5,000,000 on Anakin to win -> 201
+POST {{baseUrl}}/api/bets
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{ "race_id": 1, "racer_id": 1, "position": "first", "amount": 5000000 }
+
+### Bet 1,000,000 on Ben Quadinaros to finish last -> 201
+POST {{baseUrl}}/api/bets
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{ "race_id": 1, "racer_id": 3, "position": "last", "amount": 1000000 }
+
+### My bets -> 200
+GET {{baseUrl}}/api/bets/mine
+Authorization: Bearer {{token}}
+
+### Change my bet -> 200 (use your bet's id)
+PATCH {{baseUrl}}/api/bets/1
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{ "amount": 6000000 }
+
+### Cancel my bet -> 204
+DELETE {{baseUrl}}/api/bets/1
+Authorization: Bearer {{token}}
+
+### Bad bet body -> 400 with details
+POST {{baseUrl}}/api/bets
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{ "race_id": 1, "racer_id": 1, "position": "winner", "amount": -5 }
+
+### Pilot not in this race -> 400
+POST {{baseUrl}}/api/bets
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{ "race_id": 2, "racer_id": 1, "position": "first", "amount": 10 }
+
+### Unknown route -> 404
+GET {{baseUrl}}/api/nope

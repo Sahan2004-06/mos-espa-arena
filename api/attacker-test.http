@@ -1,0 +1,107 @@
+# Mos Espa Grand Arena: attacker test. EVERY request here must FAIL.
+#
+# Setup: two accounts on the live site, A (victim) and B (attacker).
+#   As A: register a pilot, enter it in race 1, place a bet. Note A's pilot id and bet id.
+#   As B: log in on the site, open DevTools -> Application -> Local Storage -> the sb-...-auth-token
+#         entry, and copy "access_token" into @tokenB. Tokens last about an hour.
+
+@api = https://YOUR-API.vercel.app
+@supabase = https://YOUR-PROJECT.supabase.co
+@publishable = sb_publishable_PASTE_YOURS
+@tokenB = PASTE_B_ACCESS_TOKEN
+@aBetId = 1
+@aPilotId = 13
+
+### 1. No token -> 401
+GET {{api}}/api/bets/mine
+
+### 2. Made-up token -> 401
+GET {{api}}/api/bets/mine
+Authorization: Bearer this.is.not.a.real.token
+
+### 3. No token, try to bet -> 401
+POST {{api}}/api/bets
+Content-Type: application/json
+
+{ "race_id": 1, "racer_id": 1, "position": "first", "amount": 10 }
+
+### 4. B changes A's bet -> 404, A's bet unchanged
+PATCH {{api}}/api/bets/{{aBetId}}
+Authorization: Bearer {{tokenB}}
+Content-Type: application/json
+
+{ "amount": 1 }
+
+### 5. B cancels A's bet -> 404, A's bet unchanged
+DELETE {{api}}/api/bets/{{aBetId}}
+Authorization: Bearer {{tokenB}}
+
+### 6. B renames A's pilot -> 404
+PATCH {{api}}/api/racers/{{aPilotId}}
+Authorization: Bearer {{tokenB}}
+Content-Type: application/json
+
+{ "pilot_name": "pwned" }
+
+### 7. B retires A's pilot -> 404
+DELETE {{api}}/api/racers/{{aPilotId}}
+Authorization: Bearer {{tokenB}}
+
+### 8. B withdraws A's pilot from race 1 -> 404
+DELETE {{api}}/api/races/1/entries/{{aPilotId}}
+Authorization: Bearer {{tokenB}}
+
+### 9. B places a bet stamped as someone else -> 400 (user_id is not accepted)
+POST {{api}}/api/bets
+Authorization: Bearer {{tokenB}}
+Content-Type: application/json
+
+{ "user_id": "00000000-0000-0000-0000-000000000000", "race_id": 1, "racer_id": 1, "position": "first", "amount": 10 }
+
+### 10. B gives a pilot 99 wins -> 400
+POST {{api}}/api/racers
+Authorization: Bearer {{tokenB}}
+Content-Type: application/json
+
+{ "pilot_name": "Cheat", "species": "Hutt", "pod_name": "X", "engine": "Y", "wins": 99, "races_run": 99 }
+
+### ---------------- The side door: Supabase's own data API with the publishable key
+
+### 11. Stranger reads all bets -> 401 / permission denied (no rows)
+GET {{supabase}}/rest/v1/bets?select=*
+apikey: {{publishable}}
+
+### 12. B reads all bets -> only B's own rows
+GET {{supabase}}/rest/v1/bets?select=*
+apikey: {{publishable}}
+Authorization: Bearer {{tokenB}}
+
+### 13. B updates A's bet directly -> [] (0 rows changed)
+PATCH {{supabase}}/rest/v1/bets?id=eq.{{aBetId}}
+apikey: {{publishable}}
+Authorization: Bearer {{tokenB}}
+Content-Type: application/json
+Prefer: return=representation
+
+{ "amount": 1 }
+
+### 14. B deletes A's bet directly -> [] (0 rows deleted)
+DELETE {{supabase}}/rest/v1/bets?id=eq.{{aBetId}}
+apikey: {{publishable}}
+Authorization: Bearer {{tokenB}}
+Prefer: return=representation
+
+### 15. B gives their own pilot wins directly -> permission denied
+PATCH {{supabase}}/rest/v1/racers?user_id=not.is.null
+apikey: {{publishable}}
+Authorization: Bearer {{tokenB}}
+Content-Type: application/json
+
+{ "wins": 99 }
+
+### 16. Stranger reads the board -> totals only, no names of bettors (this one is SUPPOSED to work)
+POST {{supabase}}/rest/v1/rpc/race_board
+apikey: {{publishable}}
+Content-Type: application/json
+
+{ "p_race_id": 1 }
