@@ -1,0 +1,309 @@
+/* Mos Espa Grand Arena
+   Palette: Tatooine at dusk. Two suns, sand, and the electric blue of a pod's energy binders.
+   Type: Michroma (wide, like pod telemetry) for display; Saira for everything you read. */
+
+:root {
+  --dusk: #191433;
+  --dusk-deep: #110d26;
+  --panel: #231c45;
+  --line: #3a3068;
+  --sun: #f2a93b;
+  --sun-pale: #fce7b2;
+  --sand: #c98b4f;
+  --binder: #6fd3e8;
+  --text: #f3e9d7;
+  --muted: #b3a8c9;
+  --danger: #ff8a7a;
+
+  --display: "Michroma", "Eurostile", "Trebuchet MS", sans-serif;
+  --body: "Saira", "Segoe UI", system-ui, sans-serif;
+
+  --step--1: 0.875rem;
+  --step-0: 1rem;
+  --step-1: 1.25rem;
+  --step-2: 1.563rem;
+  --step-3: 1.953rem;
+  --step-5: clamp(2.2rem, 6vw, 4.2rem);
+
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: var(--dusk);
+  color: var(--text);
+  font-family: var(--body);
+  font-size: var(--step-0);
+  line-height: 1.55;
+}
+
+/* A quiet star field behind everything. */
+.sky {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background:
+    radial-gradient(1px 1px at 12% 18%, #fff8 50%, transparent 51%),
+    radial-gradient(1px 1px at 68% 9%, #fff9 50%, transparent 51%),
+    radial-gradient(1.5px 1.5px at 85% 32%, #fffa 50%, transparent 51%),
+    radial-gradient(1px 1px at 33% 44%, #fff6 50%, transparent 51%),
+    radial-gradient(1px 1px at 54% 71%, #fff5 50%, transparent 51%),
+    radial-gradient(1.5px 1.5px at 7% 82%, #fff7 50%, transparent 51%),
+    radial-gradient(1px 1px at 91% 88%, #fff6 50%, transparent 51%),
+    linear-gradient(180deg, var(--dusk-deep) 0%, var(--dusk) 60%, #22183a 100%);
+}
+
+h1, h2, h3 { font-family: var(--display); font-weight: 400; line-height: 1.2; margin: 0 0 0.6em; }
+h1 { font-size: var(--step-3); }
+h2 { font-size: var(--step-1); }
+h3 { font-size: var(--step-0); }
+h4 { font-size: var(--step--1); color: var(--muted); font-weight: 600; margin: 1.2em 0 0.4em; }
+p { margin: 0 0 0.8em; }
+a { color: var(--binder); }
+a:hover { color: var(--sun-pale); }
+
+:focus-visible { outline: 2px solid var(--binder); outline-offset: 3px; border-radius: 4px; }
+
+/* ---------- header ---------- */
+.site-header {
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+  padding: 1rem clamp(1rem, 4vw, 3rem);
+  border-bottom: 1px solid var(--line);
+  flex-wrap: wrap;
+}
+.brand { display: flex; align-items: center; gap: 0.7rem; color: var(--text); text-decoration: none; }
+.brand-name { font-family: var(--display); font-size: 0.72rem; line-height: 1.35; }
+.suns { position: relative; width: 34px; height: 26px; }
+.suns i { position: absolute; border-radius: 50%; }
+.suns i:first-child { width: 20px; height: 20px; left: 0; bottom: 0; background: var(--sun); }
+.suns i:last-child { width: 13px; height: 13px; right: 0; top: 0; background: var(--sun-pale); }
+
+.nav { display: flex; gap: 1.4rem; flex-wrap: wrap; }
+.nav a { color: var(--muted); text-decoration: none; font-weight: 500; padding: 0.2rem 0; border-bottom: 2px solid transparent; }
+.nav a:hover { color: var(--text); }
+.nav a.active { color: var(--text); border-bottom-color: var(--sun); }
+
+.who { margin-left: auto; display: flex; align-items: center; gap: 0.8rem; min-width: 0; }
+.who-email { color: var(--muted); font-size: var(--step--1); max-width: 22ch; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+/* ---------- layout ---------- */
+.page { max-width: 1120px; margin: 0 auto; padding: clamp(1.5rem, 4vw, 3rem) clamp(1rem, 4vw, 3rem) 4rem; }
+.page-title { font-size: var(--step-3); }
+.lede { color: var(--muted); max-width: 60ch; margin-bottom: 2rem; }
+.muted, .empty { color: var(--muted); }
+
+.site-footer { border-top: 1px solid var(--line); padding: 1.5rem clamp(1rem, 4vw, 3rem); color: var(--muted); font-size: var(--step--1); }
+
+/* ---------- buttons ---------- */
+.btn {
+  display: inline-block;
+  font: 600 var(--step-0) var(--body);
+  color: var(--dusk-deep);
+  background: var(--sun);
+  border: 1px solid var(--sun);
+  border-radius: 999px;
+  padding: 0.55rem 1.3rem;
+  text-decoration: none;
+  cursor: pointer;
+}
+.btn:hover { background: var(--sun-pale); border-color: var(--sun-pale); color: var(--dusk-deep); }
+.btn:disabled { opacity: 0.6; cursor: wait; }
+.btn.big { font-size: var(--step-1); padding: 0.75rem 1.8rem; }
+.btn.small { font-size: var(--step--1); padding: 0.35rem 0.95rem; }
+.btn.ghost { background: transparent; color: var(--text); border-color: var(--line); }
+.btn.ghost:hover { border-color: var(--binder); color: var(--binder); }
+.btn.danger { background: transparent; color: var(--danger); border-color: #ff8a7a55; }
+.btn.danger:hover { border-color: var(--danger); }
+.link { background: none; border: 0; padding: 0; font: inherit; color: var(--binder); cursor: pointer; text-decoration: underline; }
+
+/* ---------- hero: the one loud moment. Two suns going down behind the arena. ---------- */
+.hero {
+  position: relative;
+  overflow: hidden;
+  border-radius: 28px;
+  padding: clamp(2rem, 6vw, 4.5rem) clamp(1.5rem, 5vw, 4rem) clamp(7rem, 14vw, 10rem);
+  margin-bottom: 3.5rem;
+  background:
+    radial-gradient(circle at 74% 88%, var(--sun) 0 70px, #f2a93b55 71px, transparent 190px),
+    radial-gradient(circle at 86% 80%, var(--sun-pale) 0 38px, #fce7b244 39px, transparent 120px),
+    linear-gradient(180deg, #2a1f55 0%, #5a3466 55%, #c0684a 100%);
+}
+.hero::after { /* the dunes */
+  content: "";
+  position: absolute;
+  inset: auto 0 0 0;
+  height: 38%;
+  background:
+    radial-gradient(120% 90% at 20% 100%, #8a5634 60%, transparent 61%),
+    radial-gradient(110% 100% at 85% 110%, #a8693d 60%, transparent 61%);
+}
+.hero > * { position: relative; z-index: 1; }
+.hero-where { color: var(--sun-pale); font-weight: 500; }
+.hero-title { font-size: var(--step-5); letter-spacing: -0.01em; max-width: 14ch; margin-bottom: 0.5em; }
+.hero-meta { display: flex; gap: 2.5rem; flex-wrap: wrap; margin-bottom: 1.6rem; }
+.hero-meta p { margin: 0; color: var(--sun-pale); }
+.hero-meta strong { display: block; font-family: var(--display); font-size: var(--step-3); color: var(--text); font-weight: 400; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .hero { animation: dusk 1.6s ease-out both; }
+  @keyframes dusk { from { filter: brightness(1.35) saturate(0.8); } to { filter: none; } }
+}
+
+/* ---------- schedule lanes ---------- */
+.lanes { list-style: none; padding: 0; margin: 0; border-top: 1px solid var(--line); }
+.lane {
+  display: grid;
+  grid-template-columns: 1.4fr 1.4fr 1.2fr auto;
+  gap: 1rem;
+  align-items: baseline;
+  padding: 1.1rem 0.4rem;
+  border-bottom: 1px solid var(--line);
+  color: var(--text);
+  text-decoration: none;
+}
+.lane:hover { background: #ffffff08; }
+.lane:hover .lane-name { color: var(--sun); }
+.lane-name { font-family: var(--display); font-size: var(--step--1); }
+.lane-track, .lane-date, .lane-grid { color: var(--muted); }
+
+/* ---------- race page ---------- */
+.race-head { max-width: 70ch; margin-bottom: 2.5rem; }
+.race-where { color: var(--sun); font-weight: 500; margin-bottom: 0.3rem; }
+.race-head h1 { font-size: clamp(1.8rem, 4.5vw, 3rem); }
+.race-when { color: var(--sun-pale); }
+.race-desc, .race-hazards { color: var(--muted); }
+
+.race-panels { display: grid; grid-template-columns: 1.25fr 1fr; gap: 1.5rem; margin-bottom: 1.5rem; }
+.panel { background: var(--panel); border: 1px solid var(--line); border-radius: 18px; padding: 1.5rem; }
+
+.board-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin: 0 0 1rem; }
+.board-stats div { border-left: 2px solid var(--sun); padding-left: 0.8rem; }
+.board-stats dt { color: var(--muted); font-size: var(--step--1); }
+.board-stats dd { margin: 0; font-weight: 600; }
+.board-note, .odds-note { color: var(--muted); font-size: var(--step--1); }
+
+.beams { list-style: none; padding: 0; margin: 1.2rem 0 0; }
+.beam-row {
+  display: grid;
+  grid-template-columns: 11rem 1fr 4rem;
+  gap: 0.2rem 0.9rem;
+  align-items: center;
+  padding: 0.55rem 0;
+  border-bottom: 1px solid #3a306866;
+}
+.beam-name { display: block; font-weight: 600; }
+.beam-sub { display: block; font-size: var(--step--1); color: var(--muted); }
+.beam-track { height: 6px; background: #ffffff10; border-radius: 3px; }
+/* the energy binder that links a pod's two engines */
+.beam { display: block; height: 100%; min-width: 2px; border-radius: 3px; background: var(--binder); box-shadow: 0 0 10px #6fd3e8aa; }
+.beam-total { font-family: var(--display); font-size: var(--step--1); text-align: right; }
+.beam-split { grid-column: 2 / -1; margin: 0; font-size: var(--step--1); color: var(--muted); }
+
+.odds-list { list-style: none; padding: 0; margin: 0; }
+.odds-row { padding: 0.7rem 0; border-bottom: 1px solid #3a306866; }
+.odds-top { display: flex; justify-content: space-between; gap: 1rem; }
+.odds-name { font-weight: 600; }
+.odds-pct { font-family: var(--display); font-size: var(--step--1); color: var(--sun); }
+.odds-bar { height: 4px; background: #ffffff10; border-radius: 2px; margin: 0.35rem 0; }
+.odds-bar span { display: block; height: 100%; border-radius: 2px; background: var(--sun); }
+.odds-row.longshot .odds-bar span, .odds-row.rookie .odds-bar span { background: var(--sand); }
+.odds-record { margin: 0; font-size: var(--step--1); color: var(--muted); }
+.odds-quote { margin: 0.2rem 0 0; font-size: var(--step--1); color: var(--sun-pale); font-style: italic; }
+.odds-row:not(:first-child) .odds-quote { display: none; }
+.odds-row:first-child .odds-quote, .odds-row.rookie .odds-quote { display: block; }
+
+.tag { font-style: normal; font-size: 0.72rem; font-weight: 600; color: var(--binder); border: 1px solid #6fd3e855; border-radius: 999px; padding: 0 0.5rem; margin-left: 0.5rem; vertical-align: middle; }
+
+/* ---------- forms ---------- */
+label { display: flex; flex-direction: column; gap: 0.3rem; font-weight: 500; font-size: var(--step--1); color: var(--muted); }
+input, select {
+  font: 500 var(--step-0) var(--body);
+  color: var(--text);
+  background: var(--dusk-deep);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 0.55rem 0.75rem;
+}
+input:focus-visible, select:focus-visible { border-color: var(--binder); }
+fieldset { border: 0; padding: 0; margin: 0; }
+legend { font-weight: 500; font-size: var(--step--1); color: var(--muted); margin-bottom: 0.3rem; }
+
+.slip-form { display: grid; grid-template-columns: 1.3fr 1.2fr 1fr; gap: 1rem 1.2rem; align-items: end; }
+.slip-form .estimate, .slip-form .done, .slip-form .problem { grid-column: 1 / -1; }
+.slip-form .btn { justify-self: start; }
+.positions { display: flex; gap: 0.4rem; }
+.positions label {
+  flex: 1;
+  flex-direction: row;
+  justify-content: center;
+  padding: 0.55rem 0;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  color: var(--text);
+  cursor: pointer;
+  font-size: var(--step-0);
+}
+.positions input { position: absolute; opacity: 0; pointer-events: none; }
+.positions label.chosen { border-color: var(--sun); background: #f2a93b22; color: var(--sun-pale); }
+.positions label:has(input:focus-visible) { outline: 2px solid var(--binder); outline-offset: 2px; }
+.estimate { color: var(--sun-pale); margin: 0; }
+
+.done { color: var(--binder); }
+.problem { color: var(--danger); border-left: 3px solid var(--danger); padding: 0.4rem 0 0.4rem 0.8rem; margin: 0.6rem 0; }
+.problem ul { margin: 0.3rem 0 0.5rem; padding-left: 1.2rem; }
+
+.gate, .auth { max-width: 32rem; margin: 2rem auto; }
+.auth-form { display: grid; gap: 1rem; }
+.auth-form .btn { justify-self: start; }
+.switch { margin-top: 1.5rem; color: var(--muted); }
+
+/* ---------- pilots table ---------- */
+.table-wrap { overflow-x: auto; }
+.registry { width: 100%; border-collapse: collapse; }
+.registry th, .registry td { text-align: left; padding: 0.7rem 0.8rem; border-bottom: 1px solid var(--line); }
+.registry thead th { color: var(--muted); font-weight: 500; font-size: var(--step--1); }
+.registry tbody th { font-weight: 600; }
+.registry .num { text-align: right; font-variant-numeric: tabular-nums; }
+
+/* ---------- hangar ---------- */
+.hangar-grid { display: grid; grid-template-columns: 1fr 1.3fr; gap: 2rem; align-items: start; }
+.pilot-form { display: grid; gap: 0.9rem; }
+.form-actions { display: flex; gap: 0.6rem; flex-wrap: wrap; margin-top: 0.6rem; }
+.pilot-list, .entries, .bet-list { list-style: none; padding: 0; margin: 0; }
+.pilot-card { background: var(--panel); border: 1px solid var(--line); border-radius: 18px; padding: 1.3rem; margin-bottom: 1rem; }
+.pilot-spec { color: var(--sun-pale); }
+.pilot-record { color: var(--muted); font-size: var(--step--1); }
+.entries li { display: flex; gap: 1rem; align-items: baseline; padding: 0.25rem 0; }
+.enter-form { display: flex; gap: 0.7rem; align-items: end; margin-top: 0.8rem; flex-wrap: wrap; }
+
+/* ---------- my bets ---------- */
+.bets-total { font-family: var(--display); font-size: var(--step--1); color: var(--sun-pale); }
+.bet-row { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.8rem 2rem; align-items: center; padding: 1.1rem 0; border-bottom: 1px solid var(--line); }
+.bet-main p { margin: 0; }
+.bet-what strong { color: var(--sun); }
+.bet-race, .bet-est { color: var(--muted); font-size: var(--step--1); }
+.bet-edit { display: flex; gap: 0.7rem; align-items: end; flex-wrap: wrap; width: 100%; }
+.bet-row .problem { width: 100%; }
+
+/* ---------- loading ---------- */
+.loading { color: var(--muted); display: flex; align-items: center; gap: 0.6rem; }
+.spinner { width: 14px; height: 14px; border: 2px solid var(--line); border-top-color: var(--binder); border-radius: 50%; }
+@media (prefers-reduced-motion: no-preference) { .spinner { animation: spin 0.8s linear infinite; } }
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* ---------- small screens ---------- */
+@media (max-width: 820px) {
+  .race-panels, .hangar-grid { grid-template-columns: 1fr; }
+  .slip-form { grid-template-columns: 1fr; }
+  .board-stats { grid-template-columns: 1fr; }
+  .lane { grid-template-columns: 1fr; gap: 0.2rem; }
+  .beam-row { grid-template-columns: 1fr 3.5rem; }
+  .beam-track { grid-column: 1 / -1; grid-row: 2; }
+  .beam-split { grid-column: 1 / -1; }
+  .who { margin-left: 0; width: 100%; }
+}
