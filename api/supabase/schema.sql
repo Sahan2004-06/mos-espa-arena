@@ -63,7 +63,9 @@ create table bets (
   amount     bigint not null check (amount between 1 and 100000000),
   created_at timestamptz not null default now(),
   updated_at timestamptz not null default now(),
-  foreign key (race_id, racer_id) references race_entries (race_id, racer_id) on delete restrict
+    foreign key (race_id, racer_id) references race_entries (race_id, racer_id) on delete restrict,
+  constraint bets_race_id_fkey  foreign key (race_id)  references races (id),
+  constraint bets_racer_id_fkey foreign key (racer_id) references racers (id)
 );
 
 create index bets_user_idx on bets (user_id);
