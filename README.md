@@ -2,9 +2,9 @@
 
 A podracing betting hall for CSC 436 Project 5 (Full-Stack Integration). Browse races, lineups and pilots, read Watto's odds, register your own pilot, and bet pretend Republic credits on who finishes 1st, 2nd, 3rd or last.
 
-- **Live site:** https://YOUR-SITE.vercel.app  <!-- replace after the first deploy -->
-- **Live API:** https://YOUR-API.vercel.app  <!-- replace after the first deploy -->
-- **Health check:** https://YOUR-API.vercel.app/api/health
+- **Live site:** https://YOUR-SITE.vercel.app  
+- **Live API:** https://mos-espa-api.vercel.app
+- **Health check:** https://mos-espa-api.vercel.app/api/health
 - **Track:** A (Row Level Security)
 
 > Republic credits are pretend. No real money is involved anywhere in this project.
