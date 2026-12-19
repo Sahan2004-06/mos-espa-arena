@@ -3,7 +3,7 @@ import { useState } from "react";
 import { Link } from "react-router-dom";
 import { api } from "../lib/api.js";
 import { useLoad } from "../lib/useLoad.js";
-import { POSITIONS, credits, positionLabel, estimatePayout } from "../lib/format.js";
+import { POSITIONS, credits, positionLabel, estimatePayout, plural } from "../lib/format.js";
 import Loading from "../components/Loading.jsx";
 import Problem from "../components/Problem.jsx";
 
@@ -89,7 +89,7 @@ export default function MyBets() {
         <p className="empty">No bets yet. <Link to="/">Pick a race</Link> and back a pilot.</p>
       ) : (
         <>
-          <p className="bets-total">{data.bets.length} bets, {credits(total)} on the line.</p>
+          <p className="bets-total">{plural(data.bets.length, "bet")}, {credits(total)} on the line.</p>
           <ul className="bet-list">
             {data.bets.map((bet) => <BetRow key={bet.id} bet={bet} board={data.boards[bet.race_id]} onChange={reload} />)}
           </ul>
