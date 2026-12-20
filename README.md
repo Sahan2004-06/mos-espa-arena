@@ -2,7 +2,7 @@
 
 A podracing betting hall for CSC 436 Project 5 (Full-Stack Integration). Browse races, lineups and pilots, read Watto's odds, register your own pilot, and bet pretend Republic credits on who finishes 1st, 2nd, 3rd or last.
 
-- **Live site:** https://YOUR-SITE.vercel.app  
+- **Live site:** https://mos-espa-site.vercel.app
 - **Live API:** https://mos-espa-api.vercel.app
 - **Health check:** https://mos-espa-api.vercel.app/api/health
 - **Track:** A (Row Level Security)
