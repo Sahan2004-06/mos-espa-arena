@@ -145,6 +145,11 @@ create policy "cancel your own bets" on bets
 -- Column lists matter: a player can never set wins/races_run on their pilot, or move a bet to another user.
 grant usage on schema public to anon, authenticated, service_role;
 
+
+-- Supabase's default privileges give anon/authenticated ALL privileges on every new table,
+-- which would make the column lists below meaningless. Start from nothing, then grant only what is needed.
+revoke all on tracks, races, racers, race_entries, bets from anon, authenticated;
+
 grant select on tracks, races, racers, race_entries to anon, authenticated;
 grant select on bets to authenticated;
 
